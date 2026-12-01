@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	if (addButton && popup) {
 		addButton.addEventListener('click', () => {
+			editingItem = null;
 			popup.hidden = false;
 			popup.style.display = 'block';
 			popup.classList.add('show');
@@ -52,7 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
 				const name = nameInput?.value.trim();
 			const num = numInput?.value.trim();
 			const unit = unitInput?.value.trim();
-				if (!name || !num || !unit) return;
+			for (const input of [nameInput, numInput, unitInput]) {
+				input.setCustomValidity(input.value.trim() ? '' : 'この項目を入力してください。');
+				if (!input.reportValidity()) return;
+			}
 			const typeInput = document.querySelector('#input-type');
 			const type = typeInput?.value;
 
@@ -109,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				});
 				item.append(nameText, itemNumInput, unitText, editButton);
 			itemList.appendChild(item);
+			item.style.display = currentTab === 'all' || type === currentTab ? '' : 'none';
 			}
 
 				if (nameInput) nameInput.value = '';
@@ -124,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	if (cancelButton && popup) {
 		cancelButton.addEventListener('click', () => {
+			editingItem = null;
 			popup.hidden = true;
 			popup.style.display = 'none';
 			popup.classList.remove('show');
@@ -135,6 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         	const selectedType = button.dataset.type;
 			currentTab = button.dataset.type;
+			tabButtons.forEach(tab => {
+				tab.setAttribute('aria-pressed', String(tab === button));
+			});
+			document.querySelector('.stock-panel').dataset.category = currentTab;
 
         	document.querySelectorAll('#itemlist li').forEach(item => {
 
