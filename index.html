@@ -8,13 +8,15 @@
 </head>
 <body>
 	<h1>HOMESTOCK</h1>
-	<div class="item-tab">
-    	<button data-type="all">すべて</button>
-    	<button data-type="食品">食品</button>
-    	<button data-type="日用品">日用品</button>
-    	<button data-type="その他">その他</button>
+	<main class="stock-panel" data-category="all">
+	<div class="item-tab" role="group" aria-label="在庫のカテゴリ">
+		<button type="button" data-type="all" aria-pressed="true">すべて</button>
+		<button type="button" data-type="食品" aria-pressed="false">食品</button>
+		<button type="button" data-type="日用品" aria-pressed="false">日用品</button>
+		<button type="button" data-type="その他" aria-pressed="false">その他</button>
 	</div>
 
+	<section class="category-content" aria-label="在庫一覧">
 	<ul id="itemlist" class="item-list">
 		<!-- 登録したアイテムをここに表示します -->
 		<li class="item" data-type="食品">
@@ -25,6 +27,8 @@
 		</li>
 	</ul>
 	<button id="btn-add" type="button">追加</button>
+	</section>
+	</main>
 
 
 
@@ -33,11 +37,11 @@
 		<div class="popup-content">
 			<h2 id="popup-title">アイテムを追加</h2>
 			<label for="input-name">名前</label>
-			<input id="input-name" type="text" name="name">
+			<input id="input-name" type="text" name="name" required>
 			<label for="input-num">個数</label>
-			<input id="input-num" type="number" name="num">
+			<input id="input-num" type="number" name="num" min="0" required>
 			<label for="input-unit">単位</label>
-			<input id="input-unit" type="text" name="unit">
+			<input id="input-unit" type="text" name="unit" required>
 			<label for="input-type">カテゴリ</label>
 			<select id="input-type">
     			<option value="食品">食品</option>

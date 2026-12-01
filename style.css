@@ -106,37 +106,58 @@ label {
     font-weight: 600;
 }
 
-/* ---------- タブ ---------- */
+/* ---------- カテゴリの付箋 ---------- */
+
+/* 付箋と一覧に同じカテゴリ色を使う */
+[data-type="all"], [data-category="all"] { --category-color: #f5e8ba; }
+[data-type="食品"], [data-category="食品"] { --category-color: #dcebd4; }
+[data-type="日用品"], [data-category="日用品"] { --category-color: #dcebf3; }
+[data-type="その他"], [data-category="その他"] { --category-color: #f4dce3; }
+
+.stock-panel {
+    width: min(100%, 380px);
+}
 
 .item-tab {
-    width: 320px;
-
     display: flex;
-    gap: 8px;
-
-    margin-bottom: 16px;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 0 8px;
 }
 
 .item-tab button {
     flex: 1;
     min-width: 0;
-
-    background: white;
+    padding: 12px 4px;
+    border-radius: 8px 8px 0 0;
+    background: var(--category-color);
     color: #26352f;
-
-    border: 1px solid #26352f;
     font-size: 14px;
+    white-space: nowrap;
+    transition: none;
 }
 
 .item-tab button:hover {
-    background: #26352f;
-    color: white;
+    text-decoration: underline;
+}
+
+.item-tab button[aria-pressed="true"] {
+    padding-top: 18px;
+    font-weight: 700;
+    box-shadow: inset 0 3px 0 #26352f;
+}
+
+.category-content {
+    min-height: 300px;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--category-color);
 }
 
 /* ---------- アイテム一覧 ---------- */
 
 #itemlist {
-    width: 320px;
+    width: 100%;
 
     padding: 0;
     margin: 0 0 16px;
@@ -146,7 +167,7 @@ label {
 
 #itemlist li {
     display: grid;
-    grid-template-columns: 1fr 80px 60px;
+    grid-template-columns: minmax(0, 1fr) 70px 38px;
 
     align-items: center;
     gap: 12px;
@@ -169,8 +190,8 @@ label {
 }
 
 .item-num {
-    width: 80px;
-    min-width: 80px;
+    width: 70px;
+    min-width: 0;
 
     min-height: 36px;
 
@@ -185,7 +206,7 @@ label {
 /* ---------- 追加ボタン ---------- */
 
 #btn-add {
-    width: 320px;
+    width: 100%;
 }
 
 /* ---------- ポップアップ ---------- */
@@ -228,10 +249,17 @@ label {
     margin-top: 8px;
 }
 
+.btn-edit {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-height: 36px;
+    padding: 6px 16px;
+    font-size: 14px;
+}
+
 /* ---------- スマホ ---------- */
 
 @media (max-width: 480px) {
-    .item-tab,
     #itemlist,
     #btn-add,
     .popup-content {
@@ -240,13 +268,12 @@ label {
     }
 
     #itemlist li {
-        grid-template-columns: 1fr 70px 50px;
         gap: 8px;
     }
 
     .item-num {
         width: 70px;
-        min-width: 70px;
+        min-width: 0;
     }
 
     h1 {
