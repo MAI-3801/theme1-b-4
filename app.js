@@ -7,11 +7,21 @@ document.addEventListener('DOMContentLoaded', () => {
 	let editingItem = null;
 	let currentTab = 'all';
 
+	document.querySelectorAll('.unit-options button').forEach(button => {
+		button.addEventListener('click', () => {
+			const unitInput = document.querySelector('#input-unit');
+			unitInput.value = button.textContent;
+			unitInput.setCustomValidity('');
+			unitInput.focus();
+		});
+	});
+
 	document.querySelectorAll('.btn-edit').forEach(button => {
     	button.addEventListener('click', () => {
         	const item = button.closest('li');
 
         	editingItem = item;
+			document.querySelector('#popup-title').textContent = 'アイテムを編集';
 
         	const nameInput = document.querySelector('#input-name');
         	const numInput = document.querySelector('#input-num');
@@ -39,6 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (addButton && popup) {
 		addButton.addEventListener('click', () => {
 			editingItem = null;
+			document.querySelector('#popup-title').textContent = 'アイテムを追加';
+			document.querySelector('#input-type').value = currentTab === 'all' ? '食品' : currentTab;
 			popup.hidden = false;
 			popup.style.display = 'block';
 			popup.classList.add('show');
@@ -102,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				editButton.textContent = '編集';
 				editButton.addEventListener('click', () => {
 					editingItem = item;
+					document.querySelector('#popup-title').textContent = 'アイテムを編集';
     				nameInput.value = nameText.textContent.trim();
     				numInput.value = itemNumInput.value;
     				unitInput.value = unitText.textContent;
