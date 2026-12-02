@@ -17,16 +17,65 @@
 	</div>
 
 	<section class="category-content" aria-label="在庫一覧">
+	<label class="sort-label" for="sort-order">並び順
+		<select id="sort-order">
+			<option value="registered">登録順</option>
+			<option value="expiry">期限が近い順</option>
+		</select>
+	</label>
 	<ul id="itemlist" class="item-list">
-		<!-- 登録したアイテムをここに表示します -->
+		<!-- 初期表示の見本。追加した項目もこの一覧に表示します -->
 		<li class="item" data-type="食品">
 			<span class="item-name">卵</span>
 			<input class="item-num" type="number" value="10" min="0">
 			<span class="item-unit">個</span>
 			<button class="btn-edit">編集</button>
 		</li>
+		<li class="item" data-type="食品" data-expiry-type="賞味期限" data-expiry-date="2026-12-10">
+			<span class="item-name">牛乳</span>
+			<input class="item-num" type="number" value="2" min="0">
+			<span class="item-unit">本</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
+		<li class="item" data-type="食品" data-expiry-type="賞味期限" data-expiry-date="2026-12-03">
+			<span class="item-name">牛乳</span>
+			<input class="item-num" type="number" value="1" min="0">
+			<span class="item-unit">本</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
+		<li class="item" data-type="食品">
+			<span class="item-name">お米</span>
+			<input class="item-num" type="number" value="1" min="0">
+			<span class="item-unit">袋</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
+		<li class="item" data-type="日用品">
+			<span class="item-name">トイレットペーパー</span>
+			<input class="item-num" type="number" value="4" min="0">
+			<span class="item-unit">巻</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
+		<li class="item" data-type="日用品">
+			<span class="item-name">ティッシュ</span>
+			<input class="item-num" type="number" value="2" min="0">
+			<span class="item-unit">箱</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
+		<li class="item" data-type="日用品">
+			<span class="item-name">洗剤</span>
+			<input class="item-num" type="number" value="1" min="0">
+			<span class="item-unit">本</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
+		<li class="item" data-type="日用品">
+			<span class="item-name">ゴミ袋</span>
+			<input class="item-num" type="number" value="1" min="0">
+			<span class="item-unit">袋</span>
+			<button class="btn-edit" type="button">編集</button>
+		</li>
 	</ul>
 	<button id="btn-add" type="button">追加</button>
+	<p id="stock-status" class="stock-status" role="status"></p>
 	</section>
 	</main>
 
@@ -34,12 +83,12 @@
 
 
 	<div id="pop-up" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
-		<div class="popup-content">
+		<form id="item-form" class="popup-content" novalidate>
 			<h2 id="popup-title">アイテムを追加</h2>
 			<label for="input-name">名前</label>
 			<input id="input-name" type="text" name="name" required>
 			<label for="input-num">個数</label>
-			<input id="input-num" type="number" name="num" min="0" required>
+			<input id="input-num" type="number" name="num" min="0" step="1" required>
 			<label for="input-unit">単位</label>
 			<input id="input-unit" type="text" name="unit" required>
 			<div class="unit-options" role="group" aria-label="単位の入力候補">
@@ -55,13 +104,21 @@
     			<option value="日用品">日用品</option>
     			<option value="その他">その他</option>
 			</select>
-			<button id="btn-confirm" type="button">確定</button>
+			<label for="input-expiry-type">期限の種類</label>
+			<select id="input-expiry-type" name="expiry-type">
+				<option value="賞味期限">賞味期限</option>
+				<option value="消費期限">消費期限</option>
+			</select>
+			<label for="input-expiry-date">期限の日付（任意）</label>
+			<input id="input-expiry-date" type="date" name="expiry-date">
+			<button id="btn-confirm" type="submit">確定</button>
 			<button id="btn-cancel" type="button">閉じる</button>
-		</div>
+		</form>
 	</div>
 
 	
 
+	<script src="stock.js"></script>
 	<script src="app.js"></script>
 </body>
 </html>

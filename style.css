@@ -165,28 +165,28 @@ label {
     list-style: none;
 }
 
-#itemlist li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 70px 38px;
-
-    align-items: center;
-    gap: 12px;
-
-    padding: 12px 16px;
+.stock-group {
     margin-bottom: 12px;
+}
 
+.stock-details {
+    border: 3px solid transparent;
     background: white;
 
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.item-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
+.item-name,
+.item-unit {
+    font-family: inherit;
     font-weight: 600;
+}
+
+.item-name {
+    overflow-wrap: anywhere;
+
+    font-size: 16px;
 }
 
 .item-num {
@@ -199,8 +199,67 @@ label {
 }
 
 .item-unit {
+    font-size: 14px;
     white-space: nowrap;
     text-align: center;
+}
+
+.sort-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.sort-label select { max-width: 100%; }
+
+.stock-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.stock-summary::-webkit-details-marker { display: none; }
+.stock-summary::before { content: '›'; font-size: 22px; line-height: 1; }
+.stock-details[open] > .stock-summary::before { transform: rotate(90deg); }
+.stock-heading { flex: 1; min-width: 0; }
+.stock-total { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 55%; gap: 4px; font-weight: 600; }
+.stock-amount { display: inline-flex; align-items: baseline; gap: 4px; }
+.stock-details.is-empty { border-color: #26352f; }
+.stock-empty-label { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; }
+
+.stock-branches {
+    margin: 0 10px 14px 18px;
+    padding-left: 12px;
+    border-left: 2px solid #d9dfda;
+}
+
+.stock-batch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 70px 54px;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid #e2e6e2;
+}
+
+.batch-expiry { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.expiry-note { display: block; margin-top: 4px; font-size: 12px; color: #52645a; }
+.batch-category { display: block; margin-top: 4px; font-size: 12px; color: #52645a; }
+.is-urgent, .is-urgent .expiry-note { color: #b0253f; }
+.stock-status { margin: 10px 0 0; font-size: 13px; color: #52645a; }
+.stock-status:empty { display: none; }
+.empty-list { padding: 12px 0; font-size: 14px; }
+
+.stock-summary:focus-visible {
+    outline: 2px solid #d7a84a;
+    outline-offset: 2px;
 }
 
 /* ---------- 追加ボタン ---------- */
@@ -220,8 +279,8 @@ label {
     inset: 0;
     overflow-y: auto;
 
-    display: grid;
-    place-items: center;
+    display: flex;
+    z-index: 10;
 
     padding: 16px;
 
@@ -231,6 +290,8 @@ label {
 .popup-content {
     width: 360px;
     max-width: 100%;
+    margin: auto;
+    flex-shrink: 0;
 
     padding: 24px;
 
@@ -286,10 +347,6 @@ label {
     .popup-content {
         width: 100%;
         max-width: 360px;
-    }
-
-    #itemlist li {
-        gap: 8px;
     }
 
     .item-num {
