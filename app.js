@@ -53,6 +53,7 @@ const Stock = {
     saveItem(items, draft, editingId = null) {
         const item = {
             ...draft,
+            preference: (draft.preference || '').trim(),
             id: editingId ?? Math.max(0, ...items.map(entry => entry.id)) + 1,
             // 日付未設定の行は、期限の種類によらずまとめる。
             expiryType: draft.expiryDate ? draft.expiryType : ''
@@ -60,7 +61,8 @@ const Stock = {
         const other = items.find(entry => entry.id !== editingId &&
             entry.name === item.name && entry.unit === item.unit &&
             entry.category === item.category && entry.expiryDate === item.expiryDate &&
-            entry.expiryType === item.expiryType);
+            entry.expiryType === item.expiryType &&
+            (entry.preference || '') === item.preference);
         if (other) {
             other.quantity += item.quantity;
             other.id = Math.min(other.id, item.id);
@@ -90,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const typeInput = document.querySelector('#input-type');
     const expiryTypeInput = document.querySelector('#input-expiry-type');
     const expiryDateInput = document.querySelector('#input-expiry-date');
+    const preferenceInput = document.querySelector('#input-preference');
     let editingItem = null;
     let currentTab = 'all';
     const expandedNames = new Set(['牛乳']);
@@ -102,7 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
         unit: item.querySelector('.item-unit').textContent.trim(),
         category: item.dataset.type,
         expiryType: item.dataset.expiryDate ? item.dataset.expiryType || '賞味期限' : '',
-        expiryDate: item.dataset.expiryDate || ''
+        expiryDate: item.dataset.expiryDate || '',
+        preference: item.dataset.preference || ''
     }));
 
     function element(tag, className, text) {
@@ -123,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typeInput.value = item ? item.category : currentTab === 'all' ? '食品' : currentTab;
         expiryTypeInput.value = item?.expiryType || '賞味期限';
         expiryDateInput.value = item?.expiryDate || '';
+        preferenceInput.value = item?.preference || '';
         popup.hidden = false;
         nameInput.focus();
     }
@@ -209,7 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 editButton.type = 'button';
                 editButton.setAttribute('aria-label', `${item.name} ${item.expiryDate || '期限未設定'}を編集`);
                 editButton.addEventListener('click', () => openPopup(item));
-                row.append(expiry, quantityInput, element('span', 'item-unit', item.unit), editButton);
+                row.append(expiry, quantityInput, element('span', 'item-unit', item.unit));
+                if (item.preference) {
+                    row.append(element('p', 'item-preference', `こだわり：${item.preference}`));
+                }
+                row.append(editButton);
                 branches.append(row);
             });
             details.append(summary, branches);
@@ -244,7 +253,8 @@ document.addEventListener('DOMContentLoaded', () => {
             unit: unitInput.value.trim(),
             category: typeInput.value,
             expiryType: expiryTypeInput.value,
-            expiryDate: expiryDateInput.value
+            expiryDate: expiryDateInput.value,
+            preference: preferenceInput.value
         }, editingItem?.id ?? null);
         items = result.items;
         expandedNames.add(result.saved.name);
